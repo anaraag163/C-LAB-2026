@@ -1,33 +1,40 @@
+
+
 #include <stdio.h>
+#include <string.h>
 
 int main()
 {
-    int a[3][3], b[3][3], c[3][3], i, j;
+    char name[10][30], temp[30];
+    int n, i, j;
 
-    printf("Enter first matrix:\n");
+    printf("Enter number of names: ");
+    scanf("%d", &n);
 
-    for(i = 0; i < 3; i++)
-        for(j = 0; j < 3; j++)
-            scanf("%d", &a[i][j]);
-
-    printf("Enter second matrix:\n");
-
-    for(i = 0; i < 3; i++)
-        for(j = 0; j < 3; j++)
-            scanf("%d", &b[i][j]);
-
-    for(i = 0; i < 3; i++)
-        for(j = 0; j < 3; j++)
-            c[i][j] = a[i][j] - b[i][j];
-
-    printf("Subtraction:\n");
-
-    for(i = 0; i < 3; i++)
+    for(i = 0; i < n; i++)
     {
-        for(j = 0; j < 3; j++)
-            printf("%d ", c[i][j]);
+        printf("Enter name: ");
+        scanf("%29s", name[i]);
+    }
 
-        printf("\n");
+    for(i = 0; i < n-1; i++)
+    {
+        for(j = 0; j < n-i-1; j++)
+        {
+            if(strcmp(name[j], name[j+1]) > 0)
+            {
+                strcpy(temp, name[j]);
+                strcpy(name[j], name[j+1]);
+                strcpy(name[j+1], temp);
+            }
+        }
+    }
+
+    printf("\nNames in alphabetical order:\n");
+
+    for(i = 0; i < n; i++)
+    {
+        printf("%s\n", name[i]);
     }
 
     return 0;
